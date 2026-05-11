@@ -1,0 +1,327 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body {
+  height: 100%;
+  font-size: 16px;
+}
+
+body {
+  font-size: 1rem;
+  background-color: #c47a9a;
+  background-image: url('/Background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: #4a0820;
+}
+
+/* Fix placeholder color globally */
+::placeholder {
+  color: rgba(74, 8, 32, 0.45) !important;
+  opacity: 1;
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   KEYFRAMES
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-32px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.45; transform: scale(1); }
+  50%       { opacity: 0.65; transform: scale(1.08); }
+}
+
+@keyframes glowPulse2 {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.1); }
+}
+
+@keyframes floatY {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes logoBreathe {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(167,93,132,0.5)); }
+  50%       { filter: drop-shadow(0 0 20px rgba(167,93,132,0.9)); }
+}
+
+@keyframes borderShimmer {
+  0%   { border-color: rgba(223, 139, 174, 0.4); }
+  50%  { border-color: rgba(223, 139, 174, 0.9); }
+  100% { border-color: rgba(223, 139, 174, 0.4); }
+}
+
+@keyframes navItemIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes spinnerGlow {
+  0%, 100% { box-shadow: 0 0 8px rgba(167,93,132,0.6); }
+  50%       { box-shadow: 0 0 20px rgba(167,93,132,1); }
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   ENTRANCE ANIMATIONS
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.anim-fade-up {
+  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade-down {
+  animation: fadeInDown 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-fade-scale {
+  animation: fadeInScale 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.anim-slide-left {
+  animation: slideInLeft 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Stagger helpers */
+.delay-100 { animation-delay: 0.1s; }
+.delay-150 { animation-delay: 0.15s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-250 { animation-delay: 0.25s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-350 { animation-delay: 0.35s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   CONTINUOUS ANIMATIONS
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.anim-float {
+  animation: floatY 4s ease-in-out infinite;
+}
+
+.anim-logo-breathe {
+  animation: logoBreathe 3s ease-in-out infinite;
+}
+
+.anim-border-shimmer {
+  animation: borderShimmer 3s ease-in-out infinite;
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   AMBIENT BACKGROUND GLOW
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.bg-glow {
+  position: relative;
+  isolation: isolate;
+}
+
+.bg-glow::before,
+.bg-glow::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  filter: blur(90px);
+}
+
+.bg-glow::before {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -140px;
+  background: radial-gradient(circle, rgba(127, 9, 55, 0.9) 0%, transparent 70%);
+  animation: glowPulse 6s ease-in-out infinite;
+}
+
+.bg-glow::after {
+  width: 480px;
+  height: 480px;
+  bottom: -100px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(223, 139, 174, 0.75) 0%, transparent 70%);
+  animation: glowPulse2 7s ease-in-out infinite 1s;
+}
+
+.bg-glow > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   CARD GLOW
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.card-glow {
+  box-shadow:
+    0 0 0 1px rgba(223, 139, 174, 0.25),
+    0 0 24px 4px rgba(127, 9, 55, 0.45),
+    0 8px 32px rgba(0, 0, 0, 0.4);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(223, 139, 174, 0.55),
+    0 0 40px 10px rgba(127, 9, 55, 0.6),
+    0 12px 40px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   NAV ITEM STAGGER
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.nav-item {
+  opacity: 0;
+  animation: navItemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.nav-item:nth-child(1) { animation-delay: 0.05s; }
+.nav-item:nth-child(2) { animation-delay: 0.10s; }
+.nav-item:nth-child(3) { animation-delay: 0.15s; }
+.nav-item:nth-child(4) { animation-delay: 0.20s; }
+.nav-item:nth-child(5) { animation-delay: 0.25s; }
+.nav-item:nth-child(6) { animation-delay: 0.30s; }
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   QUICK ACTION BUTTONS
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.quick-action-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.quick-action-btn:hover {
+  transform: translateY(-4px) scale(1.04);
+  box-shadow: 0 8px 24px rgba(127, 9, 55, 0.6), 0 0 0 1px rgba(167,93,132,0.5);
+}
+
+.quick-action-btn:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€
+   SEND BUTTON
+â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
+
+.send-btn {
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.send-btn:hover:not(:disabled) {
+  transform: scale(1.05);
+  box-shadow: 0 0 16px rgba(223, 139, 174, 0.6);
+}
+
+.send-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* ─────────────────────────────────────────
+   3D CARD TILT
+───────────────────────────────────────── */
+
+.tilt-card {
+  transform-style: preserve-3d;
+  transition: transform 0.12s ease-out, box-shadow 0.12s ease-out;
+  will-change: transform;
+}
+
+.tilt-card-inner {
+  transform-style: preserve-3d;
+  transform: translateZ(16px);
+}
+
+/* ─────────────────────────────────────────
+   QUICK ACTION INDIVIDUAL 3D TILTS
+───────────────────────────────────────── */
+
+@keyframes tilt1 {
+  0%   { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+  25%  { transform: perspective(600px) rotateX(6deg)   rotateY(-8deg); }
+  50%  { transform: perspective(600px) rotateX(-4deg)  rotateY(6deg); }
+  75%  { transform: perspective(600px) rotateX(5deg)   rotateY(4deg); }
+  100% { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+}
+
+@keyframes tilt2 {
+  0%   { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+  25%  { transform: perspective(600px) rotateX(-7deg)  rotateY(5deg); }
+  50%  { transform: perspective(600px) rotateX(4deg)   rotateY(-7deg); }
+  75%  { transform: perspective(600px) rotateX(-3deg)  rotateY(-4deg); }
+  100% { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+}
+
+@keyframes tilt3 {
+  0%   { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+  25%  { transform: perspective(600px) rotateX(5deg)   rotateY(7deg); }
+  50%  { transform: perspective(600px) rotateX(-6deg)  rotateY(-5deg); }
+  75%  { transform: perspective(600px) rotateX(3deg)   rotateY(-6deg); }
+  100% { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+}
+
+@keyframes tilt4 {
+  0%   { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+  25%  { transform: perspective(600px) rotateX(-5deg)  rotateY(-6deg); }
+  50%  { transform: perspective(600px) rotateX(7deg)   rotateY(4deg); }
+  75%  { transform: perspective(600px) rotateX(-4deg)  rotateY(7deg); }
+  100% { transform: perspective(600px) rotateX(0deg)   rotateY(0deg); }
+}
+
+.qa-tilt-1 { animation: tilt1 5s ease-in-out infinite; }
+.qa-tilt-2 { animation: tilt2 6s ease-in-out infinite 0.8s; }
+.qa-tilt-3 { animation: tilt3 5.5s ease-in-out infinite 1.4s; }
+.qa-tilt-4 { animation: tilt4 6.5s ease-in-out infinite 0.4s; }
+
+/* ─────────────────────────────────────────
+   SPLASH SCREEN LOADING
+───────────────────────────────────────── */
+
+@keyframes dotBounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.4; }
+  40%           { transform: translateY(-10px); opacity: 1; }
+}
+
+@keyframes progressFill {
+  0%   { width: 0%; }
+  60%  { width: 80%; }
+  100% { width: 100%; }
+}
+
+.dot-bounce {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: #4a0820;
+  animation: dotBounce 1.2s ease-in-out infinite;
+}
+
+.progress-bar {
+  animation: progressFill 2.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
